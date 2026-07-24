@@ -1,0 +1,253 @@
+{
+  "note": "Courses tagged 'internal' point at this repo's own lessons. Courses tagged 'external' point at other providers (Microsoft Learn, DeepLearning.AI). Add new topics by adding a new string to \"topics\" and tagging a course with it — the topic selector picks it up automatically.",
+  "topics": [
+    "Getting Started",
+    "AI Agent Fundamentals",
+    "Agent Frameworks",
+    "Agentic Design Patterns",
+    "Tool Use",
+    "Agentic RAG",
+    "Trustworthy AI Agents",
+    "Planning & Design",
+    "Multi-Agent Systems",
+    "Metacognition",
+    "Production & Observability",
+    "Agentic Protocols (MCP/A2A)",
+    "Context Engineering",
+    "Agent Memory",
+    "Microsoft Agent Framework",
+    "Browser Use"
+  ],
+  "courses": [
+    {
+      "id": "lesson-00",
+      "title": "Course Setup",
+      "provider": "AI Agents for Beginners (this repo)",
+      "topic": "Getting Started",
+      "level": "Beginner",
+      "description": "Environment setup, API keys, and everything you need before starting the course.",
+      "url": "../00-course-setup/README.md",
+      "external": false
+    },
+    {
+      "id": "lesson-01",
+      "title": "Introduction to AI Agents and Agent Use Cases",
+      "provider": "AI Agents for Beginners (this repo)",
+      "topic": "AI Agent Fundamentals",
+      "level": "Beginner",
+      "description": "What an AI agent is, how it differs from a plain chatbot, and where agents add real value.",
+      "url": "../01-intro-to-ai-agents/README.md",
+      "external": false
+    },
+    {
+      "id": "lesson-02",
+      "title": "Explore AI Agent Frameworks",
+      "provider": "AI Agents for Beginners (this repo)",
+      "topic": "Agent Frameworks",
+      "level": "Beginner",
+      "description": "A tour of Semantic Kernel, AutoGen, Microsoft Agent Framework, and Azure AI Agent Service.",
+      "url": "../02-explore-agentic-frameworks/README.md",
+      "external": false
+    },
+    {
+      "id": "lesson-03",
+      "title": "AI Agentic Design Principles",
+      "provider": "AI Agents for Beginners (this repo)",
+      "topic": "Agentic Design Patterns",
+      "level": "Beginner",
+      "description": "Core design patterns for building agents that are reliable, safe, and useful.",
+      "url": "../03-agentic-design-patterns/README.md",
+      "external": false
+    },
+    {
+      "id": "lesson-04",
+      "title": "Tool Use Design Pattern",
+      "provider": "AI Agents for Beginners (this repo)",
+      "topic": "Tool Use",
+      "level": "Intermediate",
+      "description": "How agents call external tools and functions to take real-world action.",
+      "url": "../04-tool-use/README.md",
+      "external": false
+    },
+    {
+      "id": "lesson-05",
+      "title": "Agentic RAG",
+      "provider": "AI Agents for Beginners (this repo)",
+      "topic": "Agentic RAG",
+      "level": "Intermediate",
+      "description": "Combining retrieval-augmented generation with agentic reasoning and tool use.",
+      "url": "../05-agentic-rag/README.md",
+      "external": false
+    },
+    {
+      "id": "lesson-06",
+      "title": "Building Trustworthy AI Agents",
+      "provider": "AI Agents for Beginners (this repo)",
+      "topic": "Trustworthy AI Agents",
+      "level": "Intermediate",
+      "description": "Safety, guardrails, and responsible-AI practices for agent systems.",
+      "url": "../06-building-trustworthy-agents/README.md",
+      "external": false
+    },
+    {
+      "id": "lesson-07",
+      "title": "Planning Design",
+      "provider": "AI Agents for Beginners (this repo)",
+      "topic": "Planning & Design",
+      "level": "Intermediate",
+      "description": "How agents break goals into steps and plan multi-step task execution.",
+      "url": "../07-planning-design/README.md",
+      "external": false
+    },
+    {
+      "id": "lesson-08",
+      "title": "Multi-agent Design Patterns",
+      "provider": "AI Agents for Beginners (this repo)",
+      "topic": "Multi-Agent Systems",
+      "level": "Advanced",
+      "description": "Coordinating multiple specialized agents to solve problems together.",
+      "url": "../08-multi-agent/README.md",
+      "external": false
+    },
+    {
+      "id": "lesson-09",
+      "title": "Metacognition in AI Agents",
+      "provider": "AI Agents for Beginners (this repo)",
+      "topic": "Metacognition",
+      "level": "Advanced",
+      "description": "Giving agents the ability to reflect on and improve their own reasoning.",
+      "url": "../09-metacognition/README.md",
+      "external": false
+    },
+    {
+      "id": "lesson-10",
+      "title": "AI Agents in Production: Observability & Evaluation",
+      "provider": "AI Agents for Beginners (this repo)",
+      "topic": "Production & Observability",
+      "level": "Advanced",
+      "description": "Monitoring, evaluating, and operating agents once they're live.",
+      "url": "../10-ai-agents-production/README.md",
+      "external": false
+    },
+    {
+      "id": "lesson-11",
+      "title": "Using Agentic Protocols (MCP, A2A and NLWeb)",
+      "provider": "AI Agents for Beginners (this repo)",
+      "topic": "Agentic Protocols (MCP/A2A)",
+      "level": "Advanced",
+      "description": "Standard protocols that let agents share context and talk to each other.",
+      "url": "../11-agentic-protocols/README.md",
+      "external": false
+    },
+    {
+      "id": "lesson-12",
+      "title": "Context Engineering for AI Agents",
+      "provider": "AI Agents for Beginners (this repo)",
+      "topic": "Context Engineering",
+      "level": "Advanced",
+      "description": "Techniques for managing what an agent knows and sees at each step.",
+      "url": "../12-context-engineering/README.md",
+      "external": false
+    },
+    {
+      "id": "lesson-13",
+      "title": "Memory for AI Agents",
+      "provider": "AI Agents for Beginners (this repo)",
+      "topic": "Agent Memory",
+      "level": "Advanced",
+      "description": "Short-term and long-term memory strategies so agents can learn across sessions.",
+      "url": "../13-agent-memory/README.md",
+      "external": false
+    },
+    {
+      "id": "lesson-14",
+      "title": "Exploring Microsoft Agent Framework",
+      "provider": "AI Agents for Beginners (this repo)",
+      "topic": "Microsoft Agent Framework",
+      "level": "Advanced",
+      "description": "A deep dive into Microsoft's unified Agent Framework SDK.",
+      "url": "../14-microsoft-agent-framework/README.md",
+      "external": false
+    },
+    {
+      "id": "lesson-15",
+      "title": "Browser Use",
+      "provider": "AI Agents for Beginners (this repo)",
+      "topic": "Browser Use",
+      "level": "Advanced",
+      "description": "Letting agents drive a real web browser to complete tasks.",
+      "url": "../15-browser-use/README.md",
+      "external": false
+    },
+    {
+      "id": "ext-ms-show",
+      "title": "AI Agents for Beginners (video show)",
+      "provider": "Microsoft Learn",
+      "topic": "Getting Started",
+      "level": "Beginner",
+      "description": "The official video companion series to this course, episode by episode.",
+      "url": "https://learn.microsoft.com/en-us/shows/ai-agents-for-beginners/",
+      "external": true
+    },
+    {
+      "id": "ext-ms-fundamentals",
+      "title": "Get Started with AI Agent Development on Azure",
+      "provider": "Microsoft Learn",
+      "topic": "AI Agent Fundamentals",
+      "level": "Beginner",
+      "description": "Microsoft's own training module covering agent fundamentals and when to use them.",
+      "url": "https://learn.microsoft.com/en-us/training/modules/ai-agent-fundamentals/",
+      "external": true
+    },
+    {
+      "id": "ext-ms-intro-develop",
+      "title": "Introduction to Developing AI Agents",
+      "provider": "Microsoft Learn",
+      "topic": "AI Agent Fundamentals",
+      "level": "Beginner",
+      "description": "A short module introducing the core concepts behind building AI agents.",
+      "url": "https://learn.microsoft.com/en-us/training/modules/introduction-develop-ai-agents/",
+      "external": true
+    },
+    {
+      "id": "ext-ms-develop-path",
+      "title": "Develop AI Agents on Azure (learning path)",
+      "provider": "Microsoft Learn",
+      "topic": "Microsoft Agent Framework",
+      "level": "Intermediate",
+      "description": "Multi-module learning path using Microsoft Foundry Agent Service and Microsoft Agent Framework.",
+      "url": "https://learn.microsoft.com/en-us/training/paths/develop-ai-agents-azure/",
+      "external": true
+    },
+    {
+      "id": "ext-ms-get-started-apps",
+      "title": "Get Started with AI Applications and Agents on Azure",
+      "provider": "Microsoft Learn",
+      "topic": "Tool Use",
+      "level": "Beginner",
+      "description": "Learn to use generative AI models and agent tools with Microsoft Foundry.",
+      "url": "https://learn.microsoft.com/en-us/training/paths/get-started-ai-apps-agents/",
+      "external": true
+    },
+    {
+      "id": "ext-dlai-langgraph",
+      "title": "AI Agents in LangGraph",
+      "provider": "DeepLearning.AI",
+      "topic": "Agent Frameworks",
+      "level": "Intermediate",
+      "description": "Build an agent from scratch, then rebuild it using LangGraph.",
+      "url": "https://www.deeplearning.ai/courses/ai-agents-in-langgraph",
+      "external": true
+    },
+    {
+      "id": "ext-dlai-crewai",
+      "title": "Multi AI Agent Systems with crewAI",
+      "provider": "DeepLearning.AI",
+      "topic": "Multi-Agent Systems",
+      "level": "Intermediate",
+      "description": "Design a team of AI agents with crewAI to automate repeatable, multi-step tasks.",
+      "url": "https://www.deeplearning.ai/courses/multi-ai-agent-systems-with-crewai",
+      "external": true
+    }
+  ]
+}

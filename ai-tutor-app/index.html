@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI Tutor</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true">✳</span>
+        <span class="brand-name">AI Tutor</span>
+      </div>
+      <p class="tagline">Frontier models, curated courses, and training videos &mdash; from the AI Agents for Beginners course</p>
+    </div>
+  </header>
+
+  <main class="panels">
+    <!-- Panel 1: Frontier Models -->
+    <section class="panel" aria-labelledby="models-heading">
+      <div class="panel-header">
+        <h2 id="models-heading">Frontier Models</h2>
+        <p class="panel-sub" id="models-updated"></p>
+      </div>
+      <div class="panel-body" id="models-list">
+        <p class="loading">Loading models&hellip;</p>
+      </div>
+    </section>
+
+    <!-- Panel 2: Courses by Topic -->
+    <section class="panel" aria-labelledby="courses-heading">
+      <div class="panel-header">
+        <h2 id="courses-heading">Courses by Topic</h2>
+        <div class="panel-controls">
+          <select id="courses-topic-select" aria-label="Filter courses by topic">
+            <option value="all">All topics</option>
+          </select>
+          <input type="search" id="courses-search" placeholder="Search any topic&hellip;" aria-label="Search courses">
+        </div>
+      </div>
+      <div class="panel-body" id="courses-list">
+        <p class="loading">Loading courses&hellip;</p>
+      </div>
+    </section>
+
+    <!-- Panel 3: YouTube Training Videos -->
+    <section class="panel" aria-labelledby="videos-heading">
+      <div class="panel-header">
+        <h2 id="videos-heading">Training Videos</h2>
+        <div class="panel-controls">
+          <select id="videos-topic-select" aria-label="Filter videos by topic"></select>
+        </div>
+      </div>
+      <div class="panel-body" id="videos-list">
+        <p class="loading">Loading videos&hellip;</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p>Part of <a href="../README.md">AI Agents for Beginners</a>. Data in <code>data/*.json</code> is hand-curated &mdash; edit it any time to keep this current.</p>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>

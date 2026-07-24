@@ -1,0 +1,79 @@
+{
+  "lastUpdated": "2026-07-24",
+  "note": "This file is hand-curated and WILL go stale — frontier models change every few weeks. Edit the entries below (or add new ones) whenever a provider ships a new version. Each entry links to the provider's live product page so users can always verify the current state themselves.",
+  "howToUpdate": "Open this file, edit the fields for the model whose version changed (latestFlagship, latestGeneral, releaseNotes, lastVerified), or copy an existing object and change the id/provider/product fields to add a brand-new provider. No build step is required — app.js reads this file directly.",
+  "models": [
+    {
+      "id": "claude",
+      "provider": "Anthropic",
+      "product": "Claude",
+      "accent": "#D97757",
+      "latestFlagship": "Claude Opus 4.8",
+      "latestGeneral": "Claude Sonnet 5",
+      "summary": "Anthropic's assistant, built around the Claude model family. Sonnet 5 is the latest generally available model for coding and reasoning; Opus 4.8 is the most capable model in general service.",
+      "keyFeatures": [
+        "Strong coding and agentic tool-use performance",
+        "Claude Code CLI / Agent SDK for building custom agents",
+        "Large context windows across the model family",
+        "Artifacts and connectors for live, interactive outputs"
+      ],
+      "releaseNotes": "Claude Sonnet 5 released June 30, 2026. Claude Fable 5 (Mythos-class, 1M-token context) launched June 9, 2026 but is currently under an export-control suspension, leaving Opus 4.8 as the top model in general use.",
+      "lastVerified": "2026-07-24",
+      "sourceUrl": "https://www.anthropic.com/claude"
+    },
+    {
+      "id": "chatgpt",
+      "provider": "OpenAI",
+      "product": "ChatGPT",
+      "accent": "#10A37F",
+      "latestFlagship": "GPT-5.6 Sol",
+      "latestGeneral": "GPT-5.4 Thinking / GPT-5.3 Instant",
+      "summary": "OpenAI's consumer assistant. The GPT-5.6 family (Sol / Terra / Luna) is the newest frontier tier, layered on top of the GPT-5.3/5.4 models that power the default free and paid tiers.",
+      "keyFeatures": [
+        "Tiered model lineup: Instant (fast), Thinking (deep reasoning), Pro (research-grade)",
+        "Native multimodal input (text, image, voice)",
+        "Custom GPTs and first-party tool/plugin ecosystem",
+        "Deep ChatGPT app + API integration"
+      ],
+      "releaseNotes": "GPT-5.6 Sol entered limited preview June 27, 2026 and became OpenAI's most capable current model by July 9, 2026. Legacy models (GPT-4o, GPT-4.1, o4-mini, original GPT-5) were retired Feb 13, 2026.",
+      "lastVerified": "2026-07-24",
+      "sourceUrl": "https://openai.com/chatgpt"
+    },
+    {
+      "id": "copilot",
+      "provider": "GitHub / Microsoft",
+      "product": "GitHub Copilot",
+      "accent": "#8957E5",
+      "latestFlagship": "Model-agnostic (choose per task)",
+      "latestGeneral": "Claude Sonnet 5, GPT-5.x, Gemini 3.6 Flash, Kimi K2.7",
+      "summary": "Copilot is a multi-model coding assistant rather than a single model — it lets developers pick from several frontier models inside VS Code, JetBrains IDEs, and github.com.",
+      "keyFeatures": [
+        "Model picker: switch between Anthropic, OpenAI, Google, and Moonshot models per task",
+        "Deep IDE integration (VS Code, JetBrains, Visual Studio)",
+        "Agentic workflows: Copilot Workspace, code review, PR summaries",
+        "Enterprise/Business plans with org-wide policy controls"
+      ],
+      "releaseNotes": "Kimi K2.7 added July 1, 2026 (Pro/Pro+/Max, then Business/Enterprise). Claude Sonnet 5 and Gemini 3.6 Flash also added mid-2026; JetBrains IDE support expanded alongside VS Code.",
+      "lastVerified": "2026-07-24",
+      "sourceUrl": "https://github.com/features/copilot"
+    },
+    {
+      "id": "perplexity",
+      "provider": "Perplexity AI",
+      "product": "Perplexity",
+      "accent": "#20808D",
+      "latestFlagship": "Sonar Pro",
+      "latestGeneral": "Sonar",
+      "summary": "An answer engine built around Perplexity's own Sonar models, fine-tuned for real-time web search and source citation, plus the option to route to frontier models from other labs.",
+      "keyFeatures": [
+        "Every answer is grounded with live web search + citations",
+        "Sonar Pro: 200K context, multi-step search, vision support",
+        "Can route queries to third-party frontier models inside the same app",
+        "No extra per-query fee for search grounding"
+      ],
+      "releaseNotes": "Sonar / Sonar Pro remain Perplexity's proprietary search-tuned models in 2026, positioned as cheaper and faster than search-enabled GPT-4o-class competitors.",
+      "lastVerified": "2026-07-24",
+      "sourceUrl": "https://www.perplexity.ai"
+    }
+  ]
+}
