@@ -1,0 +1,159 @@
+{
+  "lastUpdated": "2026-07-24",
+  "note": "Curated snapshot of real YouTube videos found via web search on 2026-07-24, picked for a mix of recency and popularity. Video libraries change constantly — refresh this file periodically by searching '<topic> tutorial' on YouTube and swapping in new entries. Thumbnails are pulled live from img.youtube.com using the videoId, so no image assets need to be stored here.",
+  "topics": [
+    "AI Agent Fundamentals",
+    "Agent Frameworks",
+    "Agentic RAG",
+    "Multi-Agent Systems",
+    "Agentic Protocols (MCP/A2A)",
+    "Prompt Engineering"
+  ],
+  "videos": [
+    {
+      "topic": "AI Agent Fundamentals",
+      "title": "AI Agents for Beginners (playlist)",
+      "channel": "Microsoft Developer",
+      "url": "https://www.youtube.com/playlist?list=PLlrxD0HtieHgKcRjd5-8DT9TbwdlDO-OC",
+      "videoId": null,
+      "isPlaylist": true,
+      "note": "The official video companion to this course"
+    },
+    {
+      "topic": "AI Agent Fundamentals",
+      "title": "AI Agents Full Course 2026 | AI Agents Tutorial for Beginners",
+      "channel": "Simplilearn",
+      "url": "https://www.youtube.com/watch?v=UeqXxy83fic",
+      "videoId": "UeqXxy83fic",
+      "isPlaylist": false
+    },
+    {
+      "topic": "AI Agent Fundamentals",
+      "title": "The Complete Guide to AI Agents in 2026 (And How to Actually Use Them)",
+      "channel": "YouTube creator",
+      "url": "https://www.youtube.com/watch?v=LNkAW4SSgdY",
+      "videoId": "LNkAW4SSgdY",
+      "isPlaylist": false
+    },
+    {
+      "topic": "Agent Frameworks",
+      "title": "Best AI Agent Frameworks for 2026: LangGraph vs CrewAI vs AutoGen (Production Guide)",
+      "channel": "Intellipaat",
+      "url": "https://www.youtube.com/watch?v=RSvYae1L9YI",
+      "videoId": "RSvYae1L9YI",
+      "isPlaylist": false
+    },
+    {
+      "topic": "Agent Frameworks",
+      "title": "AI Agent Frameworks Explained: OpenAI SDK vs CrewAI vs LangGraph vs AutoGen | Full Guide 2026",
+      "channel": "YouTube creator",
+      "url": "https://www.youtube.com/watch?v=A6ANpudKNQU",
+      "videoId": "A6ANpudKNQU",
+      "isPlaylist": false
+    },
+    {
+      "topic": "Agent Frameworks",
+      "title": "Multi Agentic Framework with Semantic Kernel and AutoGen",
+      "channel": "YouTube creator",
+      "url": "https://www.youtube.com/watch?v=yJqYLJavIUM",
+      "videoId": "yJqYLJavIUM",
+      "isPlaylist": false
+    },
+    {
+      "topic": "Agentic RAG",
+      "title": "RAG Tutorial 2026: Complete Introduction to Retrieval Augmented Generation",
+      "channel": "YouTube creator",
+      "url": "https://www.youtube.com/watch?v=vAK0iqA6-QI",
+      "videoId": "vAK0iqA6-QI",
+      "isPlaylist": false
+    },
+    {
+      "topic": "Agentic RAG",
+      "title": "RAG Explained in 20 Minutes | Retrieval Augmented Generation + Hands on Project",
+      "channel": "YouTube creator",
+      "url": "https://www.youtube.com/watch?v=RosLeHGBLoY",
+      "videoId": "RosLeHGBLoY",
+      "isPlaylist": false
+    },
+    {
+      "topic": "Agentic RAG",
+      "title": "Retrieval Augmented Generation (RAG) with LangChain: A Complete Tutorial",
+      "channel": "YouTube creator",
+      "url": "https://www.youtube.com/watch?v=YLPNA1j7kmQ",
+      "videoId": "YLPNA1j7kmQ",
+      "isPlaylist": false
+    },
+    {
+      "topic": "Multi-Agent Systems",
+      "title": "Multi-Agent AI Systems Explained: The Complete Guide",
+      "channel": "YouTube creator",
+      "url": "https://www.youtube.com/watch?v=-zBbij9rrEI",
+      "videoId": "-zBbij9rrEI",
+      "isPlaylist": false
+    },
+    {
+      "topic": "Multi-Agent Systems",
+      "title": "Multi-agent Systems Explained in 17 Minutes",
+      "channel": "YouTube creator",
+      "url": "https://www.youtube.com/watch?v=Mi5wOpAgixw",
+      "videoId": "Mi5wOpAgixw",
+      "isPlaylist": false
+    },
+    {
+      "topic": "Multi-Agent Systems",
+      "title": "Build Multi-Agent AI Systems with Claude | Agentic AI Tutorial",
+      "channel": "Edureka",
+      "url": "https://www.youtube.com/watch?v=60Jm1UgG2RM",
+      "videoId": "60Jm1UgG2RM",
+      "isPlaylist": false
+    },
+    {
+      "topic": "Agentic Protocols (MCP/A2A)",
+      "title": "Model Context Protocol (MCP) Explained in 90 Seconds",
+      "channel": "YouTube creator",
+      "url": "https://www.youtube.com/watch?v=mMWWU4PambM",
+      "videoId": "mMWWU4PambM",
+      "isPlaylist": false
+    },
+    {
+      "topic": "Agentic Protocols (MCP/A2A)",
+      "title": "Learn MCP in ONE Video | Model Context Protocol Crash Course",
+      "channel": "YouTube creator",
+      "url": "https://www.youtube.com/watch?v=rwOYK8hk7yo",
+      "videoId": "rwOYK8hk7yo",
+      "isPlaylist": false
+    },
+    {
+      "topic": "Agentic Protocols (MCP/A2A)",
+      "title": "How Model Context Protocol (MCP) Actually Works",
+      "channel": "YouTube creator",
+      "url": "https://www.youtube.com/watch?v=cGuyrANVi4A",
+      "videoId": "cGuyrANVi4A",
+      "isPlaylist": false
+    },
+    {
+      "topic": "Prompt Engineering",
+      "title": "The ULTIMATE 2026 Guide to Prompt Engineering",
+      "channel": "YouTube creator",
+      "url": "https://www.youtube.com/watch?v=bIxbpIwYTXI",
+      "videoId": "bIxbpIwYTXI",
+      "isPlaylist": false
+    },
+    {
+      "topic": "Prompt Engineering",
+      "title": "Prompt Engineering Full Course",
+      "channel": "YouTube creator",
+      "url": "https://www.youtube.com/watch?v=2BpCk4d2Cc0",
+      "videoId": "2BpCk4d2Cc0",
+      "isPlaylist": false
+    },
+    {
+      "topic": "Prompt Engineering",
+      "title": "Google's 9 Hour AI Prompt Engineering Course In 20 Minutes",
+      "channel": "YouTube creator",
+      "url": "https://www.youtube.com/watch?v=p09yRj47kNM",
+      "videoId": "p09yRj47kNM",
+      "isPlaylist": false
+    }
+  ]
+}
