@@ -14,6 +14,19 @@ async function loadJSON(path) {
 
 /* ---------- Panel 1: Frontier Models ---------- */
 
+function renderVersionTimeline(versions) {
+  return versions.map((v, i) => `
+    <li class="version-entry${i === 0 ? " version-entry-latest" : ""}">
+      <div class="version-entry-top">
+        <span class="version-name">${escapeHtml(v.name)}</span>
+        <span class="version-date">${escapeHtml(v.date)}</span>
+      </div>
+      ${v.status ? `<span class="version-status">${escapeHtml(v.status)}</span>` : ""}
+      ${v.notes ? `<p class="version-notes">${escapeHtml(v.notes)}</p>` : ""}
+    </li>
+  `).join("");
+}
+
 function renderModels(data) {
   const list = document.getElementById("models-list");
   const updated = document.getElementById("models-updated");
@@ -25,10 +38,12 @@ function renderModels(data) {
         <span class="model-product">${escapeHtml(m.product)}</span>
         <span class="model-provider">${escapeHtml(m.provider)}</span>
       </div>
-      <span class="model-badge">${escapeHtml(m.latestFlagship)}</span>
       <p class="model-summary">${escapeHtml(m.summary)}</p>
       <ul class="model-features">
         ${m.keyFeatures.map((f) => `<li>${escapeHtml(f)}</li>`).join("")}
+      </ul>
+      <ul class="version-timeline">
+        ${renderVersionTimeline(m.versions)}
       </ul>
       <div class="model-meta">
         <span>Verified ${escapeHtml(m.lastVerified)}</span>
