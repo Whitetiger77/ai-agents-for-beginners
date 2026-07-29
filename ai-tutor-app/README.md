@@ -17,6 +17,19 @@ python3 -m http.server 8000
 
 Then open `http://localhost:8000`. (Opening `index.html` directly via `file://` won't work because the browser blocks `fetch()` of local JSON files under that protocol.)
 
+## Standalone version (no server, e.g. for a phone)
+
+`standalone.html` is a single self-contained file &mdash; data, CSS, and JS all inlined &mdash; so it opens directly via `file://` with nothing to run. Download it and open it in any browser, or AirDrop/email it to a phone and open it from Files/Mail.
+
+It's a **generated** file, not something to edit by hand. After changing `data/*.json`, `styles.css`, or `app.js`, regenerate it:
+
+```bash
+cd ai-tutor-app
+python3 build_standalone.py
+```
+
+Internal course links get rewritten to absolute `github.com/.../blob/main/...` URLs in this build (relative `../NN-lesson/README.md` links only make sense next to the rest of the repo), so those links work no matter where the file is opened from.
+
 ## Updating the data
 
 All content lives in `data/*.json` and is loaded at runtime by `app.js` &mdash; editing the JSON is enough, no rebuild needed.

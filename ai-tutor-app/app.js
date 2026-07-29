@@ -146,11 +146,16 @@ function initVideos(data) {
 
 async function init() {
   try {
-    const [models, courses, videos] = await Promise.all([
-      loadJSON("data/models.json"),
-      loadJSON("data/courses.json"),
-      loadJSON("data/videos.json"),
-    ]);
+    // A standalone build (see build_standalone.py) injects data directly via
+    // window.__AI_TUTOR_DATA__ instead of fetching it, so it works from a single
+    // file with no server. Fall back to fetch() for the normal served app.
+    const [models, courses, videos] = window.__AI_TUTOR_DATA__
+      ? [window.__AI_TUTOR_DATA__.models, window.__AI_TUTOR_DATA__.courses, window.__AI_TUTOR_DATA__.videos]
+      : await Promise.all([
+          loadJSON("data/models.json"),
+          loadJSON("data/courses.json"),
+          loadJSON("data/videos.json"),
+        ]);
     renderModels(models);
     initCourses(courses);
     initVideos(videos);
