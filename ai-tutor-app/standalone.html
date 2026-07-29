@@ -1,0 +1,612 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI Tutor (standalone)</title>
+<style>
+:root {
+  --bg: #F5F4EE;
+  --surface: #FFFFFF;
+  --surface-alt: #F0EEE6;
+  --border: #E3E1D9;
+  --text: #2E2C28;
+  --text-muted: #6B6860;
+  --accent: #D97757;
+  --accent-soft: #F3E3DB;
+  --shadow: 0 1px 2px rgba(0,0,0,0.04), 0 4px 12px rgba(0,0,0,0.03);
+  --radius: 14px;
+  --font-body: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+  --font-serif: ui-serif, Georgia, "Times New Roman", serif;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #262624;
+    --surface: #30302E;
+    --surface-alt: #3A3A37;
+    --border: #46453F;
+    --text: #ECE9E0;
+    --text-muted: #A6A399;
+    --accent: #E08661;
+    --accent-soft: #4A362E;
+    --shadow: 0 1px 2px rgba(0,0,0,0.2), 0 4px 16px rgba(0,0,0,0.25);
+  }
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-body);
+  line-height: 1.5;
+}
+
+a { color: var(--accent); }
+
+.topbar {
+  border-bottom: 1px solid var(--border);
+  background: var(--bg);
+}
+
+.topbar-inner {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 28px 32px 20px;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.brand-mark {
+  color: var(--accent);
+  font-size: 1.6rem;
+}
+
+.brand-name {
+  font-family: var(--font-serif);
+  font-size: 1.7rem;
+  letter-spacing: -0.01em;
+}
+
+.tagline {
+  margin: 6px 0 0;
+  color: var(--text-muted);
+  font-size: 0.95rem;
+  max-width: 60ch;
+}
+
+.panels {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 24px 32px 48px;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+  align-items: start;
+}
+
+@media (max-width: 980px) {
+  .panels { grid-template-columns: 1fr; }
+}
+
+.panel {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  display: flex;
+  flex-direction: column;
+  max-height: calc(100vh - 160px);
+  min-height: 420px;
+}
+
+.panel-header {
+  padding: 20px 20px 14px;
+  border-bottom: 1px solid var(--border);
+}
+
+.panel-header h2 {
+  font-family: var(--font-serif);
+  font-size: 1.25rem;
+  margin: 0 0 6px;
+}
+
+.panel-sub {
+  margin: 0;
+  color: var(--text-muted);
+  font-size: 0.82rem;
+}
+
+.panel-controls {
+  display: flex;
+  gap: 8px;
+  margin-top: 8px;
+  flex-wrap: wrap;
+}
+
+select, input[type="search"] {
+  font-family: var(--font-body);
+  font-size: 0.85rem;
+  padding: 7px 10px;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  background: var(--surface-alt);
+  color: var(--text);
+}
+
+select { flex: 0 0 auto; }
+input[type="search"] { flex: 1 1 120px; min-width: 0; }
+
+select:focus, input:focus {
+  outline: 2px solid var(--accent);
+  outline-offset: 1px;
+}
+
+.panel-body {
+  padding: 16px 20px 20px;
+  overflow-y: auto;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.loading, .empty {
+  color: var(--text-muted);
+  font-size: 0.9rem;
+}
+
+/* Model cards */
+.model-card {
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 14px 16px;
+  background: var(--surface-alt);
+  border-left: 4px solid var(--card-accent, var(--accent));
+}
+
+.model-card-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 8px;
+}
+
+.model-product {
+  font-weight: 600;
+  font-size: 1.02rem;
+}
+
+.model-provider {
+  font-size: 0.78rem;
+  color: var(--text-muted);
+}
+
+.model-summary {
+  font-size: 0.85rem;
+  margin: 10px 0 8px;
+  color: var(--text);
+}
+
+.model-features {
+  margin: 8px 0;
+  padding-left: 18px;
+  font-size: 0.8rem;
+  color: var(--text-muted);
+}
+
+.model-features li { margin-bottom: 3px; }
+
+.version-timeline {
+  list-style: none;
+  margin: 12px 0 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.version-entry {
+  border-left: 2px solid var(--border);
+  padding-left: 10px;
+}
+
+.version-entry-latest {
+  border-left-color: var(--accent);
+}
+
+.version-entry-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 8px;
+}
+
+.version-name {
+  font-weight: 600;
+  font-size: 0.85rem;
+}
+
+.version-date {
+  font-size: 0.7rem;
+  color: var(--text-muted);
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+.version-status {
+  display: inline-block;
+  font-size: 0.68rem;
+  font-weight: 600;
+  padding: 1px 7px;
+  border-radius: 999px;
+  background: var(--accent-soft);
+  color: var(--accent);
+  margin-top: 4px;
+}
+
+.version-notes {
+  font-size: 0.78rem;
+  color: var(--text-muted);
+  margin: 4px 0 0;
+}
+
+.model-meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 0.75rem;
+  color: var(--text-muted);
+  margin-top: 10px;
+  padding-top: 8px;
+  border-top: 1px dashed var(--border);
+}
+
+.model-meta a { text-decoration: none; font-weight: 600; }
+
+/* Course cards */
+.course-card {
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 12px 14px;
+  background: var(--surface-alt);
+}
+
+.course-card a.course-title {
+  font-weight: 600;
+  font-size: 0.92rem;
+  text-decoration: none;
+  color: var(--text);
+}
+
+.course-card a.course-title:hover { color: var(--accent); }
+
+.course-desc {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+  margin: 4px 0 8px;
+}
+
+.course-tags {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+  font-size: 0.7rem;
+}
+
+.tag {
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  color: var(--text-muted);
+}
+
+.tag.level { color: var(--accent); border-color: var(--accent-soft); }
+
+/* Video cards */
+.video-card {
+  display: flex;
+  gap: 10px;
+  text-decoration: none;
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 10px;
+  background: var(--surface-alt);
+}
+
+.video-card:hover { border-color: var(--accent); }
+
+.video-thumb {
+  width: 100px;
+  height: 60px;
+  border-radius: 8px;
+  object-fit: cover;
+  flex: none;
+  background: var(--border);
+}
+
+.video-thumb.playlist-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.4rem;
+  color: var(--accent);
+  background: var(--accent-soft);
+}
+
+.video-info { min-width: 0; }
+
+.video-title {
+  font-size: 0.85rem;
+  font-weight: 600;
+  line-height: 1.3;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.video-channel {
+  font-size: 0.75rem;
+  color: var(--text-muted);
+  margin-top: 4px;
+}
+
+.footer {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 0 32px 40px;
+  color: var(--text-muted);
+  font-size: 0.8rem;
+}
+
+.footer code {
+  background: var(--surface-alt);
+  padding: 1px 5px;
+  border-radius: 4px;
+}
+
+</style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true">✳</span>
+        <span class="brand-name">AI Tutor</span>
+      </div>
+      <p class="tagline">Frontier models, curated courses, and training videos &mdash; from the AI Agents for Beginners course</p>
+    </div>
+  </header>
+
+  <main class="panels">
+    <!-- Panel 1: Frontier Models -->
+    <section class="panel" aria-labelledby="models-heading">
+      <div class="panel-header">
+        <h2 id="models-heading">Frontier Models</h2>
+        <p class="panel-sub" id="models-updated"></p>
+      </div>
+      <div class="panel-body" id="models-list">
+        <p class="loading">Loading models&hellip;</p>
+      </div>
+    </section>
+
+    <!-- Panel 2: Courses by Topic -->
+    <section class="panel" aria-labelledby="courses-heading">
+      <div class="panel-header">
+        <h2 id="courses-heading">Courses by Topic</h2>
+        <div class="panel-controls">
+          <select id="courses-topic-select" aria-label="Filter courses by topic">
+            <option value="all">All topics</option>
+          </select>
+          <input type="search" id="courses-search" placeholder="Search any topic&hellip;" aria-label="Search courses">
+        </div>
+      </div>
+      <div class="panel-body" id="courses-list">
+        <p class="loading">Loading courses&hellip;</p>
+      </div>
+    </section>
+
+    <!-- Panel 3: YouTube Training Videos -->
+    <section class="panel" aria-labelledby="videos-heading">
+      <div class="panel-header">
+        <h2 id="videos-heading">Training Videos</h2>
+        <div class="panel-controls">
+          <select id="videos-topic-select" aria-label="Filter videos by topic"></select>
+        </div>
+      </div>
+      <div class="panel-body" id="videos-list">
+        <p class="loading">Loading videos&hellip;</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p>Part of <a href="https://github.com/Whitetiger77/ai-agents-for-beginners/blob/main/README.md">AI Agents for Beginners</a>. Data in <code>data/*.json</code> is hand-curated &mdash; edit it any time to keep this current.</p>
+  </footer>
+
+  <script>
+window.__AI_TUTOR_DATA__ = {"models": {"lastUpdated": "2026-07-24", "note": "This file is hand-curated and WILL go stale \u2014 frontier models change every few weeks. Whenever a provider ships something new, add an entry to that model's \"versions\" array; nothing gets overwritten, so the history stays visible.", "howToUpdate": "To record a new release: open this file and add a new object to the TOP of the relevant model's \"versions\" array (newest first) with today's date and a short \"status\" label (e.g. \"Current flagship\"). Clear or update the \"status\" on the entry it replaces so only the entries that are still true keep a badge. Update \"lastVerified\" at the same time. To add a brand-new provider, copy an existing model object and change id/provider/product/versions. No build step is required \u2014 app.js reads this file directly.", "models": [{"id": "claude", "provider": "Anthropic", "product": "Claude", "accent": "#D97757", "summary": "Anthropic's assistant, built around the Claude model family.", "keyFeatures": ["Strong coding and agentic tool-use performance", "Claude Code CLI / Agent SDK for building custom agents", "Large context windows across the model family", "Artifacts and connectors for live, interactive outputs"], "lastVerified": "2026-07-24", "sourceUrl": "https://www.anthropic.com/claude", "versions": [{"name": "Claude Sonnet 5", "date": "2026-06-30", "status": "Latest generally available", "notes": "The current default model for coding and reasoning tasks."}, {"name": "Claude Fable 5", "date": "2026-06-09", "status": "Suspended (export control)", "notes": "Mythos-class model with adaptive thinking and a 1M-token context window; suspended under a US export-control directive since June 15, 2026, along with Claude Mythos 5."}, {"name": "Claude Opus 4.8", "date": "date unverified \u2014 see source", "status": "Most capable model in general use", "notes": "With Fable 5 suspended, Opus 4.8 is the most capable Claude model still generally available."}]}, {"id": "chatgpt", "provider": "OpenAI", "product": "ChatGPT", "accent": "#10A37F", "summary": "OpenAI's consumer assistant, built on the GPT-5 model family.", "keyFeatures": ["Tiered model lineup: Instant (fast), Thinking (deep reasoning), Pro (research-grade)", "Native multimodal input (text, image, voice)", "Custom GPTs and first-party tool/plugin ecosystem", "Deep ChatGPT app + API integration"], "lastVerified": "2026-07-24", "sourceUrl": "https://openai.com/chatgpt", "versions": [{"name": "GPT-5.6 Sol", "date": "2026-07-09", "status": "Current flagship", "notes": "Most capable current model; part of the new Sol / Terra / Luna tier that entered limited preview June 27, 2026."}, {"name": "GPT-5.4 Thinking", "date": "date unverified \u2014 see source", "status": "Deep reasoning, paid tiers", "notes": "Sits alongside GPT-5.4 Pro for research-grade work on Pro/Business/Enterprise/Edu plans."}, {"name": "GPT-5.3 Instant", "date": "date unverified \u2014 see source", "status": "Default on every tier, including free", "notes": "The default fast model across ChatGPT's free and paid tiers."}, {"name": "GPT-4o / GPT-4.1 / o4-mini / original GPT-5", "date": "2026-02-13", "status": "Retired", "notes": "Removed from ChatGPT on Feb 13, 2026 as the GPT-5.3/5.4 lineup took over."}]}, {"id": "copilot", "provider": "GitHub / Microsoft", "product": "GitHub Copilot", "accent": "#8957E5", "summary": "Copilot is a multi-model coding assistant rather than a single model \u2014 it lets developers pick from several frontier models inside VS Code, JetBrains IDEs, and github.com. Its \"versions\" below are notable additions to that model lineup, not releases of Copilot itself.", "keyFeatures": ["Model picker: switch between Anthropic, OpenAI, Google, and Moonshot models per task", "Deep IDE integration (VS Code, JetBrains, Visual Studio)", "Agentic workflows: Copilot Workspace, code review, PR summaries", "Enterprise/Business plans with org-wide policy controls"], "lastVerified": "2026-07-24", "sourceUrl": "https://github.com/features/copilot", "versions": [{"name": "Kimi K2.7 added", "date": "2026-07-01", "status": "Newest addition", "notes": "Launched for Pro/Pro+/Max, then extended to Business and Enterprise plans."}, {"name": "Gemini 3.6 Flash added", "date": "date unverified \u2014 see source", "status": null, "notes": "New model for web/app development and longer-horizon agentic tasks, with configurable reasoning effort."}, {"name": "Claude Sonnet 5 added", "date": "date unverified \u2014 see source", "status": null, "notes": "Joined the existing Claude Opus 4.5\u20134.8 and Sonnet 4.5/4.6 options in Copilot's model picker."}]}, {"id": "perplexity", "provider": "Perplexity AI", "product": "Perplexity", "accent": "#20808D", "summary": "An answer engine built around Perplexity's own Sonar models, fine-tuned for real-time web search and source citation, plus the option to route to frontier models from other labs.", "keyFeatures": ["Every answer is grounded with live web search + citations", "Sonar Pro: 200K context, multi-step search, vision support", "Can route queries to third-party frontier models inside the same app", "No extra per-query fee for search grounding"], "lastVerified": "2026-07-24", "sourceUrl": "https://www.perplexity.ai", "versions": [{"name": "Sonar Pro", "date": "2025-03-07", "status": "Current flagship", "notes": "200K context window with vision support; built for multi-step search and extended follow-up conversations."}, {"name": "Sonar", "date": "date unverified \u2014 see source", "status": "Standard tier", "notes": "Retrieval-augmented model with vision support and a 127K context window."}]}]}, "courses": {"note": "Courses tagged 'internal' point at this repo's own lessons. Courses tagged 'external' point at other providers (Microsoft Learn, DeepLearning.AI). Add new topics by adding a new string to \"topics\" and tagging a course with it \u2014 the topic selector picks it up automatically.", "topics": ["Getting Started", "AI Agent Fundamentals", "Agent Frameworks", "Agentic Design Patterns", "Tool Use", "Agentic RAG", "Trustworthy AI Agents", "Planning & Design", "Multi-Agent Systems", "Metacognition", "Production & Observability", "Agentic Protocols (MCP/A2A)", "Context Engineering", "Agent Memory", "Microsoft Agent Framework", "Browser Use"], "courses": [{"id": "lesson-00", "title": "Course Setup", "provider": "AI Agents for Beginners (this repo)", "topic": "Getting Started", "level": "Beginner", "description": "Environment setup, API keys, and everything you need before starting the course.", "url": "https://github.com/Whitetiger77/ai-agents-for-beginners/blob/main/00-course-setup/README.md", "external": false}, {"id": "lesson-01", "title": "Introduction to AI Agents and Agent Use Cases", "provider": "AI Agents for Beginners (this repo)", "topic": "AI Agent Fundamentals", "level": "Beginner", "description": "What an AI agent is, how it differs from a plain chatbot, and where agents add real value.", "url": "https://github.com/Whitetiger77/ai-agents-for-beginners/blob/main/01-intro-to-ai-agents/README.md", "external": false}, {"id": "lesson-02", "title": "Explore AI Agent Frameworks", "provider": "AI Agents for Beginners (this repo)", "topic": "Agent Frameworks", "level": "Beginner", "description": "A tour of Semantic Kernel, AutoGen, Microsoft Agent Framework, and Azure AI Agent Service.", "url": "https://github.com/Whitetiger77/ai-agents-for-beginners/blob/main/02-explore-agentic-frameworks/README.md", "external": false}, {"id": "lesson-03", "title": "AI Agentic Design Principles", "provider": "AI Agents for Beginners (this repo)", "topic": "Agentic Design Patterns", "level": "Beginner", "description": "Core design patterns for building agents that are reliable, safe, and useful.", "url": "https://github.com/Whitetiger77/ai-agents-for-beginners/blob/main/03-agentic-design-patterns/README.md", "external": false}, {"id": "lesson-04", "title": "Tool Use Design Pattern", "provider": "AI Agents for Beginners (this repo)", "topic": "Tool Use", "level": "Intermediate", "description": "How agents call external tools and functions to take real-world action.", "url": "https://github.com/Whitetiger77/ai-agents-for-beginners/blob/main/04-tool-use/README.md", "external": false}, {"id": "lesson-05", "title": "Agentic RAG", "provider": "AI Agents for Beginners (this repo)", "topic": "Agentic RAG", "level": "Intermediate", "description": "Combining retrieval-augmented generation with agentic reasoning and tool use.", "url": "https://github.com/Whitetiger77/ai-agents-for-beginners/blob/main/05-agentic-rag/README.md", "external": false}, {"id": "lesson-06", "title": "Building Trustworthy AI Agents", "provider": "AI Agents for Beginners (this repo)", "topic": "Trustworthy AI Agents", "level": "Intermediate", "description": "Safety, guardrails, and responsible-AI practices for agent systems.", "url": "https://github.com/Whitetiger77/ai-agents-for-beginners/blob/main/06-building-trustworthy-agents/README.md", "external": false}, {"id": "lesson-07", "title": "Planning Design", "provider": "AI Agents for Beginners (this repo)", "topic": "Planning & Design", "level": "Intermediate", "description": "How agents break goals into steps and plan multi-step task execution.", "url": "https://github.com/Whitetiger77/ai-agents-for-beginners/blob/main/07-planning-design/README.md", "external": false}, {"id": "lesson-08", "title": "Multi-agent Design Patterns", "provider": "AI Agents for Beginners (this repo)", "topic": "Multi-Agent Systems", "level": "Advanced", "description": "Coordinating multiple specialized agents to solve problems together.", "url": "https://github.com/Whitetiger77/ai-agents-for-beginners/blob/main/08-multi-agent/README.md", "external": false}, {"id": "lesson-09", "title": "Metacognition in AI Agents", "provider": "AI Agents for Beginners (this repo)", "topic": "Metacognition", "level": "Advanced", "description": "Giving agents the ability to reflect on and improve their own reasoning.", "url": "https://github.com/Whitetiger77/ai-agents-for-beginners/blob/main/09-metacognition/README.md", "external": false}, {"id": "lesson-10", "title": "AI Agents in Production: Observability & Evaluation", "provider": "AI Agents for Beginners (this repo)", "topic": "Production & Observability", "level": "Advanced", "description": "Monitoring, evaluating, and operating agents once they're live.", "url": "https://github.com/Whitetiger77/ai-agents-for-beginners/blob/main/10-ai-agents-production/README.md", "external": false}, {"id": "lesson-11", "title": "Using Agentic Protocols (MCP, A2A and NLWeb)", "provider": "AI Agents for Beginners (this repo)", "topic": "Agentic Protocols (MCP/A2A)", "level": "Advanced", "description": "Standard protocols that let agents share context and talk to each other.", "url": "https://github.com/Whitetiger77/ai-agents-for-beginners/blob/main/11-agentic-protocols/README.md", "external": false}, {"id": "lesson-12", "title": "Context Engineering for AI Agents", "provider": "AI Agents for Beginners (this repo)", "topic": "Context Engineering", "level": "Advanced", "description": "Techniques for managing what an agent knows and sees at each step.", "url": "https://github.com/Whitetiger77/ai-agents-for-beginners/blob/main/12-context-engineering/README.md", "external": false}, {"id": "lesson-13", "title": "Memory for AI Agents", "provider": "AI Agents for Beginners (this repo)", "topic": "Agent Memory", "level": "Advanced", "description": "Short-term and long-term memory strategies so agents can learn across sessions.", "url": "https://github.com/Whitetiger77/ai-agents-for-beginners/blob/main/13-agent-memory/README.md", "external": false}, {"id": "lesson-14", "title": "Exploring Microsoft Agent Framework", "provider": "AI Agents for Beginners (this repo)", "topic": "Microsoft Agent Framework", "level": "Advanced", "description": "A deep dive into Microsoft's unified Agent Framework SDK.", "url": "https://github.com/Whitetiger77/ai-agents-for-beginners/blob/main/14-microsoft-agent-framework/README.md", "external": false}, {"id": "lesson-15", "title": "Browser Use", "provider": "AI Agents for Beginners (this repo)", "topic": "Browser Use", "level": "Advanced", "description": "Letting agents drive a real web browser to complete tasks.", "url": "https://github.com/Whitetiger77/ai-agents-for-beginners/blob/main/15-browser-use/README.md", "external": false}, {"id": "ext-ms-show", "title": "AI Agents for Beginners (video show)", "provider": "Microsoft Learn", "topic": "Getting Started", "level": "Beginner", "description": "The official video companion series to this course, episode by episode.", "url": "https://learn.microsoft.com/en-us/shows/ai-agents-for-beginners/", "external": true}, {"id": "ext-ms-fundamentals", "title": "Get Started with AI Agent Development on Azure", "provider": "Microsoft Learn", "topic": "AI Agent Fundamentals", "level": "Beginner", "description": "Microsoft's own training module covering agent fundamentals and when to use them.", "url": "https://learn.microsoft.com/en-us/training/modules/ai-agent-fundamentals/", "external": true}, {"id": "ext-ms-intro-develop", "title": "Introduction to Developing AI Agents", "provider": "Microsoft Learn", "topic": "AI Agent Fundamentals", "level": "Beginner", "description": "A short module introducing the core concepts behind building AI agents.", "url": "https://learn.microsoft.com/en-us/training/modules/introduction-develop-ai-agents/", "external": true}, {"id": "ext-ms-develop-path", "title": "Develop AI Agents on Azure (learning path)", "provider": "Microsoft Learn", "topic": "Microsoft Agent Framework", "level": "Intermediate", "description": "Multi-module learning path using Microsoft Foundry Agent Service and Microsoft Agent Framework.", "url": "https://learn.microsoft.com/en-us/training/paths/develop-ai-agents-azure/", "external": true}, {"id": "ext-ms-get-started-apps", "title": "Get Started with AI Applications and Agents on Azure", "provider": "Microsoft Learn", "topic": "Tool Use", "level": "Beginner", "description": "Learn to use generative AI models and agent tools with Microsoft Foundry.", "url": "https://learn.microsoft.com/en-us/training/paths/get-started-ai-apps-agents/", "external": true}, {"id": "ext-dlai-langgraph", "title": "AI Agents in LangGraph", "provider": "DeepLearning.AI", "topic": "Agent Frameworks", "level": "Intermediate", "description": "Build an agent from scratch, then rebuild it using LangGraph.", "url": "https://www.deeplearning.ai/courses/ai-agents-in-langgraph", "external": true}, {"id": "ext-dlai-crewai", "title": "Multi AI Agent Systems with crewAI", "provider": "DeepLearning.AI", "topic": "Multi-Agent Systems", "level": "Intermediate", "description": "Design a team of AI agents with crewAI to automate repeatable, multi-step tasks.", "url": "https://www.deeplearning.ai/courses/multi-ai-agent-systems-with-crewai", "external": true}]}, "videos": {"lastUpdated": "2026-07-24", "note": "Curated snapshot of real YouTube videos found via web search on 2026-07-24, picked for a mix of recency and popularity. Video libraries change constantly \u2014 refresh this file periodically by searching '<topic> tutorial' on YouTube and swapping in new entries. Thumbnails are pulled live from img.youtube.com using the videoId, so no image assets need to be stored here.", "topics": ["AI Agent Fundamentals", "Agent Frameworks", "Agentic RAG", "Multi-Agent Systems", "Agentic Protocols (MCP/A2A)", "Prompt Engineering"], "videos": [{"topic": "AI Agent Fundamentals", "title": "AI Agents for Beginners (playlist)", "channel": "Microsoft Developer", "url": "https://www.youtube.com/playlist?list=PLlrxD0HtieHgKcRjd5-8DT9TbwdlDO-OC", "videoId": null, "isPlaylist": true, "note": "The official video companion to this course"}, {"topic": "AI Agent Fundamentals", "title": "AI Agents Full Course 2026 | AI Agents Tutorial for Beginners", "channel": "Simplilearn", "url": "https://www.youtube.com/watch?v=UeqXxy83fic", "videoId": "UeqXxy83fic", "isPlaylist": false}, {"topic": "AI Agent Fundamentals", "title": "The Complete Guide to AI Agents in 2026 (And How to Actually Use Them)", "channel": "YouTube creator", "url": "https://www.youtube.com/watch?v=LNkAW4SSgdY", "videoId": "LNkAW4SSgdY", "isPlaylist": false}, {"topic": "Agent Frameworks", "title": "Best AI Agent Frameworks for 2026: LangGraph vs CrewAI vs AutoGen (Production Guide)", "channel": "Intellipaat", "url": "https://www.youtube.com/watch?v=RSvYae1L9YI", "videoId": "RSvYae1L9YI", "isPlaylist": false}, {"topic": "Agent Frameworks", "title": "AI Agent Frameworks Explained: OpenAI SDK vs CrewAI vs LangGraph vs AutoGen | Full Guide 2026", "channel": "YouTube creator", "url": "https://www.youtube.com/watch?v=A6ANpudKNQU", "videoId": "A6ANpudKNQU", "isPlaylist": false}, {"topic": "Agent Frameworks", "title": "Multi Agentic Framework with Semantic Kernel and AutoGen", "channel": "YouTube creator", "url": "https://www.youtube.com/watch?v=yJqYLJavIUM", "videoId": "yJqYLJavIUM", "isPlaylist": false}, {"topic": "Agentic RAG", "title": "RAG Tutorial 2026: Complete Introduction to Retrieval Augmented Generation", "channel": "YouTube creator", "url": "https://www.youtube.com/watch?v=vAK0iqA6-QI", "videoId": "vAK0iqA6-QI", "isPlaylist": false}, {"topic": "Agentic RAG", "title": "RAG Explained in 20 Minutes | Retrieval Augmented Generation + Hands on Project", "channel": "YouTube creator", "url": "https://www.youtube.com/watch?v=RosLeHGBLoY", "videoId": "RosLeHGBLoY", "isPlaylist": false}, {"topic": "Agentic RAG", "title": "Retrieval Augmented Generation (RAG) with LangChain: A Complete Tutorial", "channel": "YouTube creator", "url": "https://www.youtube.com/watch?v=YLPNA1j7kmQ", "videoId": "YLPNA1j7kmQ", "isPlaylist": false}, {"topic": "Multi-Agent Systems", "title": "Multi-Agent AI Systems Explained: The Complete Guide", "channel": "YouTube creator", "url": "https://www.youtube.com/watch?v=-zBbij9rrEI", "videoId": "-zBbij9rrEI", "isPlaylist": false}, {"topic": "Multi-Agent Systems", "title": "Multi-agent Systems Explained in 17 Minutes", "channel": "YouTube creator", "url": "https://www.youtube.com/watch?v=Mi5wOpAgixw", "videoId": "Mi5wOpAgixw", "isPlaylist": false}, {"topic": "Multi-Agent Systems", "title": "Build Multi-Agent AI Systems with Claude | Agentic AI Tutorial", "channel": "Edureka", "url": "https://www.youtube.com/watch?v=60Jm1UgG2RM", "videoId": "60Jm1UgG2RM", "isPlaylist": false}, {"topic": "Agentic Protocols (MCP/A2A)", "title": "Model Context Protocol (MCP) Explained in 90 Seconds", "channel": "YouTube creator", "url": "https://www.youtube.com/watch?v=mMWWU4PambM", "videoId": "mMWWU4PambM", "isPlaylist": false}, {"topic": "Agentic Protocols (MCP/A2A)", "title": "Learn MCP in ONE Video | Model Context Protocol Crash Course", "channel": "YouTube creator", "url": "https://www.youtube.com/watch?v=rwOYK8hk7yo", "videoId": "rwOYK8hk7yo", "isPlaylist": false}, {"topic": "Agentic Protocols (MCP/A2A)", "title": "How Model Context Protocol (MCP) Actually Works", "channel": "YouTube creator", "url": "https://www.youtube.com/watch?v=cGuyrANVi4A", "videoId": "cGuyrANVi4A", "isPlaylist": false}, {"topic": "Prompt Engineering", "title": "The ULTIMATE 2026 Guide to Prompt Engineering", "channel": "YouTube creator", "url": "https://www.youtube.com/watch?v=bIxbpIwYTXI", "videoId": "bIxbpIwYTXI", "isPlaylist": false}, {"topic": "Prompt Engineering", "title": "Prompt Engineering Full Course", "channel": "YouTube creator", "url": "https://www.youtube.com/watch?v=2BpCk4d2Cc0", "videoId": "2BpCk4d2Cc0", "isPlaylist": false}, {"topic": "Prompt Engineering", "title": "Google's 9 Hour AI Prompt Engineering Course In 20 Minutes", "channel": "YouTube creator", "url": "https://www.youtube.com/watch?v=p09yRj47kNM", "videoId": "p09yRj47kNM", "isPlaylist": false}]}};
+</script>
+<script>
+// AI Tutor dashboard — reads static JSON from data/ and renders the 3 panels.
+// All content is data-driven: update data/*.json to change what's shown, no code changes needed.
+
+const escapeHtml = (str) =>
+  String(str).replace(/[&<>"']/g, (c) => ({
+    "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;",
+  }[c]));
+
+async function loadJSON(path) {
+  const res = await fetch(path);
+  if (!res.ok) throw new Error(`Failed to load ${path}: ${res.status}`);
+  return res.json();
+}
+
+/* ---------- Panel 1: Frontier Models ---------- */
+
+function renderVersionTimeline(versions) {
+  return versions.map((v, i) => `
+    <li class="version-entry${i === 0 ? " version-entry-latest" : ""}">
+      <div class="version-entry-top">
+        <span class="version-name">${escapeHtml(v.name)}</span>
+        <span class="version-date">${escapeHtml(v.date)}</span>
+      </div>
+      ${v.status ? `<span class="version-status">${escapeHtml(v.status)}</span>` : ""}
+      ${v.notes ? `<p class="version-notes">${escapeHtml(v.notes)}</p>` : ""}
+    </li>
+  `).join("");
+}
+
+function renderModels(data) {
+  const list = document.getElementById("models-list");
+  const updated = document.getElementById("models-updated");
+  updated.textContent = `Last verified ${data.lastUpdated}`;
+
+  list.innerHTML = data.models.map((m) => `
+    <article class="model-card" style="--card-accent:${escapeHtml(m.accent || "#D97757")}">
+      <div class="model-card-top">
+        <span class="model-product">${escapeHtml(m.product)}</span>
+        <span class="model-provider">${escapeHtml(m.provider)}</span>
+      </div>
+      <p class="model-summary">${escapeHtml(m.summary)}</p>
+      <ul class="model-features">
+        ${m.keyFeatures.map((f) => `<li>${escapeHtml(f)}</li>`).join("")}
+      </ul>
+      <ul class="version-timeline">
+        ${renderVersionTimeline(m.versions)}
+      </ul>
+      <div class="model-meta">
+        <span>Verified ${escapeHtml(m.lastVerified)}</span>
+        <a href="${escapeHtml(m.sourceUrl)}" target="_blank" rel="noopener">Check live &rarr;</a>
+      </div>
+    </article>
+  `).join("");
+}
+
+/* ---------- Panel 2: Courses by Topic ---------- */
+
+let coursesData = null;
+
+function renderCourses() {
+  const select = document.getElementById("courses-topic-select");
+  const search = document.getElementById("courses-search").value.trim().toLowerCase();
+  const topic = select.value;
+  const list = document.getElementById("courses-list");
+
+  const filtered = coursesData.courses.filter((c) => {
+    const matchesTopic = topic === "all" || c.topic === topic;
+    if (!search) return matchesTopic;
+    const haystack = `${c.title} ${c.description} ${c.topic} ${c.provider}`.toLowerCase();
+    return matchesTopic && haystack.includes(search);
+  });
+
+  if (filtered.length === 0) {
+    list.innerHTML = `<p class="empty">No courses match "${escapeHtml(search)}"${topic !== "all" ? ` in ${escapeHtml(topic)}` : ""}. Try a different topic or search term.</p>`;
+    return;
+  }
+
+  list.innerHTML = filtered.map((c) => `
+    <article class="course-card">
+      <a class="course-title" href="${escapeHtml(c.url)}" target="_blank" rel="noopener">${escapeHtml(c.title)}</a>
+      <p class="course-desc">${escapeHtml(c.description)}</p>
+      <div class="course-tags">
+        <span class="tag level">${escapeHtml(c.level)}</span>
+        <span class="tag">${escapeHtml(c.topic)}</span>
+        <span class="tag">${escapeHtml(c.provider)}</span>
+      </div>
+    </article>
+  `).join("");
+}
+
+function initCourses(data) {
+  coursesData = data;
+  const select = document.getElementById("courses-topic-select");
+  data.topics.forEach((t) => {
+    const opt = document.createElement("option");
+    opt.value = t;
+    opt.textContent = t;
+    select.appendChild(opt);
+  });
+  select.addEventListener("change", renderCourses);
+  document.getElementById("courses-search").addEventListener("input", renderCourses);
+  renderCourses();
+}
+
+/* ---------- Panel 3: Training Videos ---------- */
+
+let videosData = null;
+
+function renderVideos() {
+  const select = document.getElementById("videos-topic-select");
+  const list = document.getElementById("videos-list");
+  const topic = select.value;
+
+  const filtered = videosData.videos.filter((v) => v.topic === topic);
+
+  list.innerHTML = filtered.map((v) => {
+    const thumb = v.isPlaylist
+      ? `<div class="video-thumb playlist-icon" aria-hidden="true">&#9654;</div>`
+      : `<img class="video-thumb" src="https://img.youtube.com/vi/${encodeURIComponent(v.videoId)}/hqdefault.jpg" alt="" loading="lazy">`;
+    return `
+      <a class="video-card" href="${escapeHtml(v.url)}" target="_blank" rel="noopener">
+        ${thumb}
+        <div class="video-info">
+          <div class="video-title">${escapeHtml(v.title)}</div>
+          <div class="video-channel">${escapeHtml(v.channel)}${v.note ? ` &middot; ${escapeHtml(v.note)}` : ""}</div>
+        </div>
+      </a>
+    `;
+  }).join("");
+}
+
+function initVideos(data) {
+  videosData = data;
+  const select = document.getElementById("videos-topic-select");
+  data.topics.forEach((t) => {
+    const opt = document.createElement("option");
+    opt.value = t;
+    opt.textContent = t;
+    select.appendChild(opt);
+  });
+  select.addEventListener("change", renderVideos);
+  renderVideos();
+}
+
+/* ---------- Boot ---------- */
+
+async function init() {
+  try {
+    // A standalone build (see build_standalone.py) injects data directly via
+    // window.__AI_TUTOR_DATA__ instead of fetching it, so it works from a single
+    // file with no server. Fall back to fetch() for the normal served app.
+    const [models, courses, videos] = window.__AI_TUTOR_DATA__
+      ? [window.__AI_TUTOR_DATA__.models, window.__AI_TUTOR_DATA__.courses, window.__AI_TUTOR_DATA__.videos]
+      : await Promise.all([
+          loadJSON("data/models.json"),
+          loadJSON("data/courses.json"),
+          loadJSON("data/videos.json"),
+        ]);
+    renderModels(models);
+    initCourses(courses);
+    initVideos(videos);
+  } catch (err) {
+    document.querySelectorAll(".panel-body").forEach((el) => {
+      el.innerHTML = `<p class="empty">Couldn't load data: ${escapeHtml(err.message)}. If you opened this file directly (file://), serve it instead: <code>python3 -m http.server</code> from the ai-tutor-app folder.</p>`;
+    });
+  }
+}
+
+init();
+
+</script>
+</body>
+</html>
